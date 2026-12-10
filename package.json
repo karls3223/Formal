@@ -1,0 +1,16 @@
+{
+  "name": "seen-cafe-stamps",
+  "version": "1.0.0",
+  "description": "Telegram Mini App: cafe stamp card with QR scan",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "qrcode": "^1.5.4"
+  }
+}

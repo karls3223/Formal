@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="color-scheme" content="light dark">
+  <title>Stamp card</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+  <!-- The stamp mark, reused in every filled slot -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="stamp" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="21.5" fill="none" stroke="currentColor" stroke-width="2.6"/>
+      <circle cx="24" cy="24" r="17.2" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1.4 2.6"/>
+      <path d="M15.5 21.5h15v4.2a7.5 7.5 0 0 1-15 0z" fill="currentColor"/>
+      <path d="M30.5 23h1.6a2.7 2.7 0 0 1 0 5.4h-2.4" fill="none" stroke="currentColor" stroke-width="1.9"/>
+      <path d="M20 18.2c0-1.9 1.9-1.9 1.9-3.9M25.2 18.2c0-1.9 1.9-1.9 1.9-3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M16 35.4h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <!-- Shown when the page is opened outside Telegram, or login fails -->
+  <div class="gate" id="gate" hidden>
+    <svg class="gate-mark" aria-hidden="true"><use href="#stamp"/></svg>
+    <h1>Stamp card</h1>
+    <p id="gateText">Open this page inside Telegram to see your stamp card.</p>
+  </div>
+
+  <main id="app" hidden>
+    <nav class="tabs" id="tabs" hidden>
+      <button type="button" data-tab="card">My card</button>
+      <button type="button" data-tab="staff">Staff</button>
+    </nav>
+
+    <!-- Customer -->
+    <section id="view-card">
+      <div class="card">
+        <header class="card-top">
+          <div>
+            <div class="brand" id="cafe"></div>
+            <div class="card-sub" id="deal"></div>
+          </div>
+          <div class="count" aria-hidden="true"><b id="countNow">0</b><span id="countGoal">/10</span></div>
+        </header>
+        <div class="slots" id="slots" role="img"></div>
+        <footer class="card-bottom">
+          <span id="who"></span>
+          <span id="extra"></span>
+        </footer>
+      </div>
+
+      <p class="status" id="status"></p>
+
+      <button type="button" class="btn reward" id="redeemBtn" hidden></button>
+      <button type="button" class="btn primary" id="scanBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 8h3v3H8zM13 13h3v3h-3zM13 8h3M8 13v3h1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Scan QR to collect a stamp
+      </button>
+      <p class="hint">Order a drink, then scan the QR code the staff shows you.</p>
+    </section>
+
+    <!-- Staff -->
+    <section id="view-staff" hidden>
+      <div class="panel">
+        <h2>Give stamps</h2>
+        <p class="hint left">How many drinks did the customer buy?</p>
+        <div class="stepper">
+          <button type="button" id="less" aria-label="Fewer stamps">−</button>
+          <output id="qty" aria-live="polite">1</output>
+          <button type="button" id="more" aria-label="More stamps">+</button>
+        </div>
+        <button type="button" class="btn primary" id="stampQrBtn">Show stamp QR</button>
+      </div>
+
+      <div class="panel">
+        <h2>Give a reward</h2>
+        <p class="hint left">The customer taps “Redeem” and shows you their QR code.</p>
+        <button type="button" class="btn outline" id="scanRewardBtn">Scan reward QR</button>
+      </div>
+
+      <div class="today" id="today"></div>
+    </section>
+  </main>
+
+  <!-- QR code / result overlay -->
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-box" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <h2 id="sheetTitle"></h2>
+      <p id="sheetText"></p>
+      <div class="qr" id="sheetQr"></div>
+      <div class="done" id="sheetDone" hidden>
+        <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 27l8 8 14-16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="timer" id="sheetTimer"><i id="sheetBar"></i></div>
+      <p class="hint" id="sheetLeft"></p>
+      <button type="button" class="btn primary" id="sheetAgain" hidden>New code</button>
+      <button type="button" class="btn ghost" id="sheetClose">Close</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+/* Page colours follow the user's Telegram theme. The card keeps the cafe's own colours. */
+:root {
+  --page: var(--tg-theme-secondary-bg-color, #f1ece4);
+  --panel: var(--tg-theme-bg-color, #ffffff);
+  --text: var(--tg-theme-text-color, #1f1611);
+  --hint: var(--tg-theme-hint-color, #86796f);
+
+  --paper: #f7efe0;
+  --ink: #3a2418;
+  --stamp: #b8472a;
+  --good: #2f7d4f;
+  --bad: #b3261e;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+  background: var(--page);
+  color: var(--text);
+  font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+main { max-width: 440px; margin: 0 auto; }
+
+[hidden] { display: none !important; }
+
+h1, h2, p { margin: 0; }
+
+/* ---- tabs (staff only) ---- */
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: var(--panel);
+}
+.tabs button {
+  flex: 1;
+  padding: 9px 0;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--hint);
+  font: inherit;
+  font-weight: 600;
+}
+.tabs button.on { background: var(--stamp); color: #fff; }
+
+/* ---- the stamp card ---- */
+
+.card {
+  position: relative;
+  padding: 20px 18px 16px;
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(58 36 24 / 0.12), 0 10px 28px rgb(58 36 24 / 0.14);
+}
+
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+
+.brand {
+  font: 700 22px/1.1 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.card-sub { margin-top: 5px; font-size: 13px; opacity: 0.72; }
+
+.count { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.count b { font: 700 30px/1 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; color: var(--stamp); }
+.count span { font-size: 14px; opacity: 0.6; }
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: 18px 0 16px;
+  padding: 16px 0;
+  border-top: 1.5px dashed rgb(58 36 24 / 0.22);
+  border-bottom: 1.5px dashed rgb(58 36 24 / 0.22);
+}
+
+/* ticket notches where the dashed lines meet the card edge */
+.slots { position: relative; }
+.slots::before, .slots::after {
+  content: "";
+  position: absolute;
+  left: -18px; /* out to the card edge, so half of each circle shows */
+  right: -18px;
+  height: 18px;
+  background:
+    radial-gradient(circle 9px at 0 50%, var(--page) 97%, transparent),
+    radial-gradient(circle 9px at 100% 50%, var(--page) 97%, transparent);
+  pointer-events: none;
+}
+.slots::before { top: -10px; }
+.slots::after { bottom: -10px; }
+
+.slot {
+  position: relative;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed rgb(58 36 24 / 0.3);
+  border-radius: 50%;
+  font: 600 14px/1 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  color: rgb(58 36 24 / 0.38);
+}
+.slot.last { border-style: solid; border-color: rgb(184 71 42 / 0.55); color: var(--stamp); font-size: 11px; letter-spacing: 0.06em; }
+.slot.full { border-color: transparent; }
+.slot svg {
+  position: absolute;
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  color: var(--stamp);
+  transform: rotate(var(--r, 0deg));
+}
+.slot.fresh svg { animation: thunk 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both; animation-delay: var(--d, 0s); }
+
+@keyframes thunk {
+  from { opacity: 0; transform: rotate(var(--r, 0deg)) scale(2.4); }
+  55%  { opacity: 1; transform: rotate(var(--r, 0deg)) scale(0.9); }
+  to   { opacity: 1; transform: rotate(var(--r, 0deg)) scale(1); }
+}
+
+.card-bottom { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+.card-bottom span:first-child { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-bottom span:last-child { flex: none; opacity: 0.72; }
+
+.status { margin: 20px 0 14px; text-align: center; font-size: 17px; font-weight: 600; }
+
+/* ---- buttons ---- */
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 14px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.08s, opacity 0.15s;
+}
+.btn + .btn { margin-top: 10px; }
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.55; }
+.btn svg { width: 22px; height: 22px; flex: none; }
+
+.btn.primary { background: var(--stamp); color: #fff; }
+.btn.reward { background: var(--good); color: #fff; }
+.btn.outline { background: none; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--hint); }
+.btn.ghost { background: none; color: var(--hint); min-height: 44px; }
+
+.hint { margin-top: 12px; text-align: center; font-size: 14px; color: var(--hint); }
+.hint.left { margin: 4px 0 14px; text-align: left; }
+
+/* ---- staff ---- */
+
+.panel { padding: 18px 16px 16px; border-radius: 16px; background: var(--panel); }
+.panel + .panel { margin-top: 12px; }
+.panel h2 { font-size: 18px; }
+
+.stepper { display: flex; align-items: center; justify-content: center; gap: 22px; margin-bottom: 16px; }
+.stepper button {
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--page);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 30px;
+  line-height: 1;
+}
+.stepper button:disabled { opacity: 0.35; }
+.stepper output { min-width: 56px; text-align: center; font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.today { margin-top: 18px; text-align: center; font-size: 14px; color: var(--hint); }
+.today b { color: var(--text); }
+
+/* ---- QR sheet ---- */
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(0 0 0 / 0.55);
+  overflow-y: auto;
+}
+.sheet-box {
+  width: 100%;
+  max-width: 360px;
+  padding: 22px 18px 10px;
+  border-radius: 22px;
+  background: var(--panel);
+  text-align: center;
+  animation: rise 0.22s ease-out;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+.sheet-box h2 { font-size: 22px; }
+.sheet-box > p:first-of-type { margin-top: 4px; color: var(--hint); }
+
+.qr { width: min(100%, 280px); margin: 16px auto 14px; padding: 10px; border-radius: 16px; background: #fff; }
+.qr svg { display: block; width: 100%; height: auto; }
+.qr.off { opacity: 0.12; filter: blur(3px); }
+
+.done { margin: 22px 0 14px; color: var(--good); }
+.done svg { width: 96px; height: 96px; }
+
+.timer { height: 4px; border-radius: 2px; background: var(--page); overflow: hidden; }
+.timer i { display: block; height: 100%; width: 100%; background: var(--stamp); transform-origin: left; }
+.sheet .hint { margin: 8px 0 12px; }
+
+/* ---- toast ---- */
+
+.toast {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 20;
+  max-width: 408px;
+  margin: 0 auto;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: #2b1a12;
+  color: #fff;
+  text-align: center;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.toast.show { opacity: 1; transform: none; }
+.toast.bad { background: var(--bad); }
+
+/* ---- outside Telegram ---- */
+
+.gate { max-width: 320px; margin: 22vh auto 0; text-align: center; }
+.gate-mark { width: 84px; height: 84px; color: var(--stamp); transform: rotate(-8deg); }
+.gate h1 { margin: 14px 0 8px; font-size: 24px; }
+.gate p { color: var(--hint); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
